@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-04-18T00:00:00Z",
-  "repo_root": "your-plugin-name",
+  "repo_root": "fabric-semantic-model",
   "primary_languages": ["Markdown", "JSON", "Shell", "YAML"],
   "package_managers": [
     {
@@ -16,9 +16,9 @@
   ],
   "applications": [
     {
-      "name": "your-plugin-name plugin",
+      "name": "fabric-semantic-model plugin",
       "type": "shared plugin source",
-      "description": "Single plugin-source repository with Claude and Codex manifests, canonical skills under skills/, and a promptfoo eval harness under tests/evals/."
+      "description": "Single plugin-source repository for Microsoft Fabric semantic model skills, with Claude and Codex manifests, canonical skills under skills/, and a promptfoo eval harness under tests/evals/."
     }
   ],
   "modules": {
@@ -53,7 +53,9 @@
   "commands": {
     "setup_worktree": "./scripts/setup-worktree.sh ../worktrees/<branch-name>",
     "eval_all": "cd tests/evals && npm run eval",
-    "eval_example_skill": "cd tests/evals && npm run eval:example-skill",
+    "eval_designing_semantic_model": "cd tests/evals && npm run eval:designing-semantic-model",
+    "eval_authoring_dax_measures": "cd tests/evals && npm run eval:authoring-dax-measures",
+    "eval_validating_semantic_model": "cd tests/evals && npm run eval:validating-semantic-model",
     "eval_coverage": "cd tests/evals && npm run eval:coverage",
     "eval_codex_compatibility": "cd tests/evals && npm run eval:codex-compatibility",
     "eval_view": "cd tests/evals && npm run view"

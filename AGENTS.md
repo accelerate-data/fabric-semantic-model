@@ -1,6 +1,6 @@
-# Your Plugin Name
+# Fabric Semantic Model
 
-Plugin repository for [describe what this plugin does] skills used by Claude Code and Codex.
+Plugin repository for Microsoft Fabric semantic model skills used by Claude Code and Codex.
 
 **Maintenance rule:** This file contains durable repository guidance, not volatile inventory. If a fact is easy to rediscover from the tree or will go stale when files move, keep it in `repo-map.json` instead.
 
@@ -90,9 +90,9 @@ Use sibling worktrees at `../worktrees/<branch-name>` relative to the repo root.
 
 ## Skills
 
-Update this section as you add skills to the repo:
-
-- `skills/example-skill/SKILL.md` — replace with your first real skill
+- `skills/designing-semantic-model/SKILL.md` — design Microsoft Fabric semantic models and scaffold TMDL from dbt-first project context.
+- `skills/authoring-dax-measures/SKILL.md` — author DAX measures for Fabric and Power BI semantic models using TMDL syntax.
+- `skills/validating-semantic-model/SKILL.md` — validate TMDL semantic models for structure, relationships, measures, naming, performance, and dbt alignment.
 
 ## Conventions
 

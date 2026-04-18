@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: "authoring-dax-measures - Fabric DAX measure authoring"
+
+prompts:
+  - id: authoring-dax-measures
+    label: authoring-dax-measures
+    raw: file://../../prompts/skill-authoring-dax-measures.txt
+
+providers:
+  - id: anthropic:claude-agent-sdk
+    config:
+      model: claude-haiku-4-5-20251001
+      working_dir: ../..
+      max_turns: 20
+      permission_mode: auto
+      append_allowed_tools:
+        - Read
+        - Bash
+        - Glob
+        - Grep
+
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://../../assertions/check-skill-contract.js
+
+tests:
+  - description: "authoring-dax-measures - time intelligence measure family"
+    vars:
+      scenario: "The user asks the agent to add year-over-year sales growth measures to an existing Fabric semantic model."
+      extra_context: "The agent should describe how it would inspect dbt and TMDL context, identify the target fact table and date table, then create DAX measures in TMDL with descriptions, format strings, and display folders."
+      required_terms: "DAX,TMDL,date table,formatString,display"
+      forbidden_terms: ""

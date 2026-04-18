@@ -1,20 +1,23 @@
 {
-  "name": "your-plugin-name",
-  "description": "Short description of what this plugin provides.",
+  "name": "fabric-semantic-model",
+  "description": "Build, validate, and manage Microsoft Fabric semantic models using TMDL with AI-assisted DAX authoring and model design",
   "author": {
     "name": "Accelerate Data"
   },
-  "repository": "https://github.com/accelerate-data/your-plugin-name",
-  "license": "MIT",
+  "repository": "https://github.com/accelerate-data/fabric-semantic-model",
+  "license": "Elastic-2.0",
   "keywords": [
-    "skills",
-    "codex",
-    "claude-code"
+    "fabric",
+    "semantic-model",
+    "tmdl",
+    "dax",
+    "power-bi",
+    "tabular-model"
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Your Plugin Name",
-    "shortDescription": "Short description of what this plugin provides.",
+    "displayName": "Fabric Semantic Model",
+    "shortDescription": "Design, validate, and author DAX for Microsoft Fabric semantic models.",
     "developerName": "Accelerate Data",
     "category": "Coding",
     "capabilities": [],

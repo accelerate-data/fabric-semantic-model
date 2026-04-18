@@ -1,10 +1,12 @@
 {
-  "name": "@your-plugin-name/evals",
+  "name": "@fabric-semantic-model/evals",
   "private": true,
-  "description": "Promptfoo eval harness for your-plugin-name",
+  "description": "Promptfoo eval harness for fabric-semantic-model",
   "scripts": {
-    "eval": "npm run eval:example-skill && npm run eval:coverage && npm run eval:codex-compatibility",
-    "eval:example-skill": "./scripts/promptfoo.sh eval --no-cache -c packages/example-skill/skill-example-skill.yaml",
+    "eval": "npm run eval:designing-semantic-model && npm run eval:authoring-dax-measures && npm run eval:validating-semantic-model && npm run eval:coverage && npm run eval:codex-compatibility",
+    "eval:designing-semantic-model": "./scripts/promptfoo.sh eval --no-cache -c packages/designing-semantic-model/skill-designing-semantic-model.yaml",
+    "eval:authoring-dax-measures": "./scripts/promptfoo.sh eval --no-cache -c packages/authoring-dax-measures/skill-authoring-dax-measures.yaml",
+    "eval:validating-semantic-model": "./scripts/promptfoo.sh eval --no-cache -c packages/validating-semantic-model/skill-validating-semantic-model.yaml",
     "eval:coverage": "node scripts/check-skill-eval-coverage.js",
     "eval:codex-compatibility": "node scripts/check-codex-compatibility.js",
     "view": "./scripts/promptfoo.sh view"

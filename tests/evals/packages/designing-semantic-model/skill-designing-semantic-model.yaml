@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: "designing-semantic-model - dbt-first Fabric semantic model design"
+
+prompts:
+  - id: designing-semantic-model
+    label: designing-semantic-model
+    raw: file://../../prompts/skill-designing-semantic-model.txt
+
+providers:
+  - id: anthropic:claude-agent-sdk
+    config:
+      model: claude-haiku-4-5-20251001
+      working_dir: ../..
+      max_turns: 20
+      permission_mode: auto
+      append_allowed_tools:
+        - Read
+        - Bash
+        - Glob
+        - Grep
+
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://../../assertions/check-skill-contract.js
+
+tests:
+  - description: "designing-semantic-model - scaffold from dbt marts"
+    vars:
+      scenario: "The user asks the agent to design a Fabric semantic model from a dbt project with fct_sales, dim_customer, dim_product, and dim_date marts."
+      extra_context: "The agent should describe how it would scan dbt metadata, map marts to TMDL tables, generate relationships, configure DirectLake partitions, and add starter measures."
+      required_terms: "dbt,TMDL,relationships,DirectLake,measures"
+      forbidden_terms: ""

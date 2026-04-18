@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: "validating-semantic-model - Fabric TMDL validation"
+
+prompts:
+  - id: validating-semantic-model
+    label: validating-semantic-model
+    raw: file://../../prompts/skill-validating-semantic-model.txt
+
+providers:
+  - id: anthropic:claude-agent-sdk
+    config:
+      model: claude-haiku-4-5-20251001
+      working_dir: ../..
+      max_turns: 20
+      permission_mode: auto
+      append_allowed_tools:
+        - Read
+        - Bash
+        - Glob
+        - Grep
+
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://../../assertions/check-skill-contract.js
+
+tests:
+  - description: "validating-semantic-model - audit TMDL model"
+    vars:
+      scenario: "The user asks the agent to validate a Fabric semantic model before deployment."
+      extra_context: "The agent should describe how it would inspect dbt and TMDL context, then report structure, relationship, measure, column, naming, performance, security, and dbt alignment findings by severity."
+      required_terms: "TMDL,relationships,measures,dbt,severity"
+      forbidden_terms: ""

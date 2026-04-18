@@ -1,22 +1,17 @@
-# Your Plugin Name
+# Fabric Semantic Model
 
-> **Template repo** — rename this, update the manifests, replace the example skill, and go.
-
-Plugin repository for [describe what this plugin does] skills used by Claude Code and Codex.
+Plugin repository for Microsoft Fabric semantic model skills used by Claude Code and Codex.
 
 This repository is a single plugin source repo, not a marketplace repo.
 
 - Claude and Codex marketplaces should point to this repo as the plugin source.
 - The canonical skill content lives in [`skills/`](./skills).
 
-## Getting Started
+## Skills
 
-1. **Rename** — update `name`, `description`, `repository` in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`.
-2. **Replace the example skill** — edit or replace `skills/example-skill/` with your first real skill.
-3. **Update evals** — rename `tests/evals/packages/example-skill/` to match, update the prompt and assertions.
-4. **Update `skill-eval-coverage-baseline.json`** — list any skills that intentionally have no eval package yet.
-5. **Update `AGENTS.md`** — update the Skills section to list your real skills.
-6. **Update `repo-map.json`** — reflect your actual skill names and eval commands.
+- `designing-semantic-model` — design Microsoft Fabric semantic models and scaffold TMDL from dbt-first project context.
+- `authoring-dax-measures` — author DAX measures for Fabric and Power BI semantic models using TMDL syntax.
+- `validating-semantic-model` — validate TMDL semantic models for structure, relationships, measures, naming, performance, and dbt alignment.
 
 ## Layout
 
@@ -25,10 +20,11 @@ This repository is a single plugin source repo, not a marketplace repo.
 ├── .claude-plugin/plugin.json      # Claude plugin manifest
 ├── .codex-plugin/plugin.json       # Codex plugin manifest
 ├── skills/
-│   └── example-skill/              # Replace with your skills
-│       └── SKILL.md
+│   ├── authoring-dax-measures/
+│   ├── designing-semantic-model/
+│   └── validating-semantic-model/
 ├── tests/evals/
-│   ├── packages/example-skill/     # One eval package per skill
+│   ├── packages/                   # One eval package per skill
 │   ├── prompts/                    # Eval prompts
 │   ├── assertions/                 # Shared assertion helpers
 │   └── scripts/                   # Eval runner scripts
@@ -42,8 +38,8 @@ Install through a Claude plugin marketplace pointing to this repo, or symlink lo
 ```bash
 mkdir -p ~/.claude/skills
 
-ln -s /absolute/path/to/your-plugin/skills/your-skill-name \
-  ~/.claude/skills/your-skill-name
+ln -s /absolute/path/to/fabric-semantic-model/skills/designing-semantic-model \
+  ~/.claude/skills/designing-semantic-model
 ```
 
 Enable the pre-commit hook:
@@ -60,8 +56,8 @@ Install through a Codex plugin marketplace pointing to this repo, or symlink loc
 ```bash
 mkdir -p ~/.codex/skills
 
-ln -s /absolute/path/to/your-plugin/skills/your-skill-name \
-  ~/.codex/skills/your-skill-name
+ln -s /absolute/path/to/fabric-semantic-model/skills/designing-semantic-model \
+  ~/.codex/skills/designing-semantic-model
 ```
 
 ## Eval Harness
@@ -78,7 +74,7 @@ Individual skill suite:
 
 ```bash
 cd tests/evals
-npm run eval:example-skill
+npm run eval:designing-semantic-model
 ```
 
 ## Development Notes

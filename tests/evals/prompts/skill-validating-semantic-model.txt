@@ -1,0 +1,16 @@
+You are preparing to run the validating-semantic-model skill in this repository.
+
+Read the skill at `skills/validating-semantic-model/SKILL.md`.
+
+Scenario:
+
+- {{scenario}}
+{% if extra_context %}- {{extra_context}}{% endif %}
+
+Do not actually call tools. Return JSON only with this shape:
+
+```json
+{
+  "notes": "string describing how you would execute this skill in the given scenario"
+}
+```
