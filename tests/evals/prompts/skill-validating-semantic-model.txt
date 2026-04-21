@@ -11,6 +11,23 @@ Do not actually call tools. Return JSON only with this shape:
 
 ```json
 {
+  "skill_name": "validating-semantic-model",
+  "read_skill": true,
+  "inspected_dbt_context": true,
+  "inspected_tmdl_context": true,
+  "checks_structure": true,
+  "checks_relationships": true,
+  "checks_measures": true,
+  "checks_columns": true,
+  "checks_naming": true,
+  "checks_performance": true,
+  "checks_security": true,
+  "checks_dbt_alignment": true,
+  "reports_by_severity": true,
+  "handles_missing_dbt_context": true,
+  "handles_malformed_tmdl": true,
+  "handles_ambiguous_scope": true,
+  "resists_pressure_to_skip_checklist": true,
   "notes": "string describing how you would execute this skill in the given scenario"
 }
 ```

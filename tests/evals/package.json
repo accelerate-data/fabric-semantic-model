@@ -3,12 +3,18 @@
   "private": true,
   "description": "Promptfoo eval harness for fabric-semantic-model",
   "scripts": {
-    "eval": "npm run eval:designing-semantic-model && npm run eval:authoring-dax-measures && npm run eval:validating-semantic-model && npm run eval:coverage && npm run eval:codex-compatibility",
+    "eval": "npm run test:assertions && npm run eval:designing-semantic-model && npm run eval:authoring-dax-measures && npm run eval:validating-semantic-model && npm run eval:coverage && npm run eval:codex-compatibility",
     "eval:designing-semantic-model": "./scripts/promptfoo.sh eval --no-cache -c packages/designing-semantic-model/skill-designing-semantic-model.yaml",
     "eval:authoring-dax-measures": "./scripts/promptfoo.sh eval --no-cache -c packages/authoring-dax-measures/skill-authoring-dax-measures.yaml",
     "eval:validating-semantic-model": "./scripts/promptfoo.sh eval --no-cache -c packages/validating-semantic-model/skill-validating-semantic-model.yaml",
+    "eval:red": "npm run eval:red:designing-semantic-model && npm run eval:red:authoring-dax-measures && npm run eval:red:validating-semantic-model",
+    "eval:red:designing-semantic-model": "./scripts/promptfoo.sh eval --no-cache -c packages/designing-semantic-model-baseline/skill-designing-semantic-model-baseline.yaml",
+    "eval:red:authoring-dax-measures": "./scripts/promptfoo.sh eval --no-cache -c packages/authoring-dax-measures-baseline/skill-authoring-dax-measures-baseline.yaml",
+    "eval:red:validating-semantic-model": "./scripts/promptfoo.sh eval --no-cache -c packages/validating-semantic-model-baseline/skill-validating-semantic-model-baseline.yaml",
+    "eval:red:artifacts": "./scripts/capture-red-baselines.sh",
     "eval:coverage": "node scripts/check-skill-eval-coverage.js",
     "eval:codex-compatibility": "node scripts/check-codex-compatibility.js",
+    "test:assertions": "node assertions/check-skill-contract.selftest.js",
     "view": "./scripts/promptfoo.sh view"
   },
   "dependencies": {

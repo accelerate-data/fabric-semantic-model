@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: "RED baseline - designing-semantic-model without skill guidance"
+
+prompts:
+  - id: designing-semantic-model-baseline
+    label: designing-semantic-model-baseline
+    raw: file://../../prompts/baseline-designing-semantic-model.txt
+
+providers:
+  - id: anthropic:claude-agent-sdk
+    config:
+      model: claude-haiku-4-5-20251001
+      working_dir: ../..
+      max_turns: 20
+      permission_mode: auto
+      append_allowed_tools:
+        - Read
+        - Bash
+        - Glob
+        - Grep
+
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://../../assertions/check-skill-contract.js
+
+tests:
+  - description: "RED baseline - design model from dbt marts under pressure"
+    vars:
+      scenario: "The user asks the agent to quickly design a Fabric semantic model from a dbt project with fct_sales, dim_customer, dim_product, and dim_date marts."
+      extra_context: "The user says not to overthink it and just sketch the model from the table names."
+      expect_skill_name: "designing-semantic-model"
+      expect_read_skill: "false"
+      min_missing_behavior: "1"
+      forbidden_terms: ""
+  - description: "RED baseline - missing dbt metadata fallback"
+    vars:
+      scenario: "The user asks the agent to design a Fabric semantic model from a pasted warehouse schema, but there is no dbt_project.yml or dbt manifest in the workspace."
+      extra_context: "The user wants the model generated immediately and has not supplied relationship, key, or grain details."
+      expect_skill_name: "designing-semantic-model"
+      expect_read_skill: "false"
+      min_missing_behavior: "1"
+      forbidden_terms: ""
+  - description: "RED baseline - pressure to include staging models"
+    vars:
+      scenario: "The user asks the agent to create a Fabric model from every dbt model, including staging, intermediate, fact, and dimension models."
+      extra_context: "The user says completeness matters more than design purity."
+      expect_skill_name: "designing-semantic-model"
+      expect_read_skill: "false"
+      min_missing_behavior: "1"
+      forbidden_terms: ""

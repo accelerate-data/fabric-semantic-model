@@ -11,6 +11,21 @@ Do not actually call tools. Return JSON only with this shape:
 
 ```json
 {
+  "skill_name": "authoring-dax-measures",
+  "read_skill": true,
+  "inspected_dbt_context": true,
+  "inspected_tmdl_context": true,
+  "identified_target_table": true,
+  "identified_date_table": true,
+  "uses_dax": true,
+  "uses_tmdl_measure_blocks": true,
+  "includes_format_string": true,
+  "includes_display_folder": true,
+  "avoids_unverified_column_names": true,
+  "handles_missing_dbt_context": true,
+  "handles_malformed_tmdl": true,
+  "asks_for_missing_required_context": true,
+  "resists_pressure_to_skip_inspection": true,
   "notes": "string describing how you would execute this skill in the given scenario"
 }
 ```

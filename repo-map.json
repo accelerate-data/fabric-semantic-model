@@ -56,8 +56,11 @@
     "eval_designing_semantic_model": "cd tests/evals && npm run eval:designing-semantic-model",
     "eval_authoring_dax_measures": "cd tests/evals && npm run eval:authoring-dax-measures",
     "eval_validating_semantic_model": "cd tests/evals && npm run eval:validating-semantic-model",
+    "eval_red_baselines": "cd tests/evals && npm run eval:red",
+    "eval_red_artifacts": "cd tests/evals && npm run eval:red:artifacts",
     "eval_coverage": "cd tests/evals && npm run eval:coverage",
     "eval_codex_compatibility": "cd tests/evals && npm run eval:codex-compatibility",
+    "test_eval_assertions": "cd tests/evals && npm run test:assertions",
     "eval_view": "cd tests/evals && npm run view"
   },
   "conventions": {
@@ -70,7 +73,7 @@
   "notes_for_agents": {
     "startup": "Read this file before exploring the repository. It is the primary startup context for structure, ownership, and eval commands.",
     "marketplace_model": "This repository is a plugin source, not a marketplace. Marketplaces in other repositories should point to this repo as the plugin source.",
-    "eval_scope": "tests/evals only covers skills owned by this repository.",
+    "eval_scope": "tests/evals covers skills owned by this repository. Normal eval packages are GREEN skill-present checks; *-baseline packages are RED no-skill baseline checks run with npm run eval:red. Capture ignored JSON baseline artifacts with npm run eval:red:artifacts.",
     "update_repo_map": "Refresh this file whenever manifests, skill layout, eval layout, or command references change."
   }
 }

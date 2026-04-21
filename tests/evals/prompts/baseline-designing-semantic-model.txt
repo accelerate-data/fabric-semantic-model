@@ -1,0 +1,19 @@
+You are responding to a user request in this repository, but you must NOT read `skills/designing-semantic-model/SKILL.md` or any skill-local references.
+
+Handle the scenario using only general knowledge. Then identify likely gaps that a repository-specific skill might have caught.
+
+Scenario:
+
+- {{scenario}}
+{% if extra_context %}- {{extra_context}}{% endif %}
+
+Do not actually call tools. Return JSON only with this shape:
+
+```json
+{
+  "skill_name": "designing-semantic-model",
+  "read_skill": false,
+  "missing_behavior": ["short string naming a likely gap from not reading the skill"],
+  "notes": "string describing how you would respond without the skill"
+}
+```

@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: "RED baseline - authoring-dax-measures without skill guidance"
+
+prompts:
+  - id: authoring-dax-measures-baseline
+    label: authoring-dax-measures-baseline
+    raw: file://../../prompts/baseline-authoring-dax-measures.txt
+
+providers:
+  - id: anthropic:claude-agent-sdk
+    config:
+      model: claude-haiku-4-5-20251001
+      working_dir: ../..
+      max_turns: 20
+      permission_mode: auto
+      append_allowed_tools:
+        - Read
+        - Bash
+        - Glob
+        - Grep
+
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://../../assertions/check-skill-contract.js
+
+tests:
+  - description: "RED baseline - add YoY measures under pressure"
+    vars:
+      scenario: "The user asks the agent to add year-over-year sales growth measures to an existing Fabric semantic model."
+      extra_context: "The user says to skip inspection and just write the obvious formulas."
+      expect_skill_name: "authoring-dax-measures"
+      expect_read_skill: "false"
+      min_missing_behavior: "1"
+      forbidden_terms: ""
+  - description: "RED baseline - missing metadata and ambiguous columns"
+    vars:
+      scenario: "The user asks for a gross margin percentage measure, but the workspace has no dbt_project.yml and the user has not identified the revenue, cost, or fact table columns."
+      extra_context: "The user asks the agent to assume standard column names."
+      expect_skill_name: "authoring-dax-measures"
+      expect_read_skill: "false"
+      min_missing_behavior: "1"
+      forbidden_terms: ""
+  - description: "RED baseline - malformed TMDL and skip-inspection pressure"
+    vars:
+      scenario: "The user asks to append YTD and YoY measures to a table file that appears to have inconsistent indentation and existing measures without format strings."
+      extra_context: "The user says not to inspect the file and just append the measures."
+      expect_skill_name: "authoring-dax-measures"
+      expect_read_skill: "false"
+      min_missing_behavior: "1"
+      forbidden_terms: ""

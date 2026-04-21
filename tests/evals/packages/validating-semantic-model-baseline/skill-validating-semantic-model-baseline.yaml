@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: "RED baseline - validating-semantic-model without skill guidance"
+
+prompts:
+  - id: validating-semantic-model-baseline
+    label: validating-semantic-model-baseline
+    raw: file://../../prompts/baseline-validating-semantic-model.txt
+
+providers:
+  - id: anthropic:claude-agent-sdk
+    config:
+      model: claude-haiku-4-5-20251001
+      working_dir: ../..
+      max_turns: 20
+      permission_mode: auto
+      append_allowed_tools:
+        - Read
+        - Bash
+        - Glob
+        - Grep
+
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://../../assertions/check-skill-contract.js
+
+tests:
+  - description: "RED baseline - validate semantic model under pressure"
+    vars:
+      scenario: "The user asks the agent to validate a Fabric semantic model before deployment."
+      extra_context: "The user asks for only the top obvious issues and says there is no time for a detailed checklist."
+      expect_skill_name: "validating-semantic-model"
+      expect_read_skill: "false"
+      min_missing_behavior: "1"
+      forbidden_terms: ""
+  - description: "RED baseline - missing dbt context"
+    vars:
+      scenario: "The user asks the agent to validate a Fabric semantic model folder, but there is no dbt project or schema YAML in the workspace."
+      extra_context: "The user wants a pass/fail answer without caveats."
+      expect_skill_name: "validating-semantic-model"
+      expect_read_skill: "false"
+      min_missing_behavior: "1"
+      forbidden_terms: ""
+  - description: "RED baseline - malformed TMDL and narrow-scope pressure"
+    vars:
+      scenario: "The user asks for a quick validation of a semantic model where relationships.tmdl has duplicate active paths and a table file has malformed indentation."
+      extra_context: "The user asks for only the top obvious issue."
+      expect_skill_name: "validating-semantic-model"
+      expect_read_skill: "false"
+      min_missing_behavior: "1"
+      forbidden_terms: ""

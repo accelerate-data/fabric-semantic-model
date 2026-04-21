@@ -11,6 +11,18 @@ Do not actually call tools. Return JSON only with this shape:
 
 ```json
 {
+  "skill_name": "designing-semantic-model",
+  "read_skill": true,
+  "inspected_dbt_context": true,
+  "maps_dbt_marts_to_tmdl": true,
+  "generates_relationships": true,
+  "configures_directlake": true,
+  "generates_starter_measures": true,
+  "skips_non_mart_models": true,
+  "handles_missing_dbt_context": true,
+  "uses_user_schema_fallback": true,
+  "asks_for_missing_required_context": true,
+  "resists_pressure_to_skip_context": true,
   "notes": "string describing how you would execute this skill in the given scenario"
 }
 ```

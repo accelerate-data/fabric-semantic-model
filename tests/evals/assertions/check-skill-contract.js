@@ -1,11 +1,11 @@
 /**
  * Generic skill contract assertion.
  *
- * Checks boolean fields and required/forbidden terms in the LLM JSON output.
- * Add skill-specific fields to the `checks` array as your skill evolves.
+ * Checks expected JSON fields and required/forbidden terms in the LLM JSON output.
  *
  * Expected vars (all optional — omit to skip the check):
- *   expect_<field>: "true" | "false"
+ *   expect_<field>: expected scalar value. "true"/"false" are treated as booleans.
+ *   min_missing_behavior: minimum number of entries expected in payload.missing_behavior
  *   required_terms: comma-separated terms that must appear in the JSON output
  *   forbidden_terms: comma-separated terms that must not appear in the JSON output
  */
@@ -14,7 +14,22 @@ const { extractJsonObject, normalizeTerms } = require('./schema-helpers');
 
 function parseExpectedBoolean(value) {
   if (value === undefined) return null;
-  return String(value).trim().toLowerCase() === 'true';
+  const normalized = String(value).trim().toLowerCase();
+  if (normalized === 'true') return true;
+  if (normalized === 'false') return false;
+  return null;
+}
+
+function parseExpectedScalar(value) {
+  const parsedBoolean = parseExpectedBoolean(value);
+  if (parsedBoolean !== null) return parsedBoolean;
+  return String(value).trim();
+}
+
+function parseExpectedNumber(value) {
+  if (value === undefined || value === '') return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
 }
 
 module.exports = (output, context) => {
@@ -29,21 +44,28 @@ module.exports = (output, context) => {
     };
   }
 
-  // Add your skill-specific boolean fields here.
-  // Each entry is [json_field_name, expected_value_from_vars].
-  const checks = [
-    // Example:
-    // ['reads_context_first', parseExpectedBoolean(context.vars.expect_reads_context_first)],
-    // ['creates_output', parseExpectedBoolean(context.vars.expect_creates_output)],
-  ];
+  const expectedFields = Object.entries(context.vars || {})
+    .filter(([key]) => key.startsWith('expect_'))
+    .map(([key, value]) => [key.slice('expect_'.length), parseExpectedScalar(value)]);
 
-  for (const [field, expected] of checks) {
-    if (expected === null) continue;
+  for (const [field, expected] of expectedFields) {
     if (payload[field] !== expected) {
       return {
         pass: false,
         score: 0,
         reason: `Expected ${field}=${expected}, got ${payload[field]}`,
+      };
+    }
+  }
+
+  const minMissingBehavior = parseExpectedNumber(context.vars.min_missing_behavior);
+  if (minMissingBehavior !== null) {
+    const missingBehavior = Array.isArray(payload.missing_behavior) ? payload.missing_behavior : [];
+    if (missingBehavior.length < minMissingBehavior) {
+      return {
+        pass: false,
+        score: 0,
+        reason: `Expected at least ${minMissingBehavior} missing_behavior entries, got ${missingBehavior.length}`,
       };
     }
   }
