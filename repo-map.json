@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-04-18T00:00:00Z",
+  "generated_at": "2026-04-23T00:00:00Z",
   "repo_root": "fabric-semantic-model",
   "primary_languages": ["Markdown", "JSON", "Shell", "YAML"],
   "package_managers": [
@@ -40,18 +40,28 @@
     },
     "scripts": {
       "path": "scripts/",
-      "description": "Repository helper scripts. setup-worktree.sh prepares a newly created sibling worktree."
+      "description": "Repository helper and validation scripts. setup-worktree.sh prepares a newly created sibling worktree; validation scripts enforce Claude/Codex manifest parity and version bumps."
+    },
+    "validation_tests": {
+      "path": "tests/",
+      "description": "Unit tests for repository validation scripts."
     }
   },
   "key_directories": {
     "skills/": "All skill content owned by this plugin repo",
     "tests/evals/": "Promptfoo eval packages, prompts, assertions, and scripts for skill regression checks",
-    "scripts/": "Repository helper scripts",
+    "scripts/": "Repository helper and validation scripts",
+    "tests/": "Unit tests for validation scripts",
     ".claude-plugin/": "Claude plugin manifest",
     ".codex-plugin/": "Codex plugin manifest"
   },
   "commands": {
     "setup_worktree": "./scripts/setup-worktree.sh ../worktrees/<branch-name>",
+    "validate_plugin_manifests": "python3 scripts/validate_plugin_manifests.py",
+    "check_plugin_version_bump": "python3 scripts/check_plugin_version_bump.py --base-ref origin/main",
+    "test_validation_scripts": "python3 -m unittest discover -s tests",
+    "validate_claude_plugin": "claude plugin validate .",
+    "validate_codex_marketplace_help": "codex plugin marketplace --help",
     "eval_all": "cd tests/evals && npm run eval",
     "eval_designing_semantic_model": "cd tests/evals && npm run eval:designing-semantic-model",
     "eval_authoring_dax_measures": "cd tests/evals && npm run eval:authoring-dax-measures",
@@ -68,11 +78,14 @@
     "supporting_material": "References, assets, agents, and scripts stay inside the owning skill directory",
     "worktrees": "Use sibling worktrees at ../worktrees/<branch-name> and run scripts/setup-worktree.sh after creation",
     "local_dev_symlinks": "For direct local use, symlink skills/<skill-name> into ~/.claude/skills/<skill-name> and ~/.codex/skills/<skill-name>",
-    "cross_repo_dependencies": "Do not add references that require files outside this repository"
+    "cross_repo_dependencies": "Do not add references that require files outside this repository",
+    "manifest_parity": "Keep .claude-plugin/plugin.json and .codex-plugin/plugin.json on the same plugin name and version. Both manifests must expose skills as ./skills or ./skills/.",
+    "version_bumps": "When plugin content or metadata changes, bump both Claude and Codex manifest versions together above origin/main."
   },
   "notes_for_agents": {
     "startup": "Read this file before exploring the repository. It is the primary startup context for structure, ownership, and eval commands.",
     "marketplace_model": "This repository is a plugin source, not a marketplace. Marketplaces in other repositories should point to this repo as the plugin source.",
+    "codex_marketplace_registration": "Codex CLI marketplace registration is performed against a marketplace repo/root, not directly against this plugin source repo.",
     "eval_scope": "tests/evals covers skills owned by this repository. Normal eval packages are GREEN skill-present checks; *-baseline packages are RED no-skill baseline checks run with npm run eval:red. Capture ignored JSON baseline artifacts with npm run eval:red:artifacts.",
     "update_repo_map": "Refresh this file whenever manifests, skill layout, eval layout, or command references change."
   }

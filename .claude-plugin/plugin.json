@@ -1,6 +1,6 @@
 {
   "name": "fabric-semantic-model",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Build, validate, and manage Microsoft Fabric semantic models using TMDL with AI-assisted DAX authoring and model design",
   "author": {
     "name": "Accelerate Data"

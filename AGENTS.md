@@ -38,6 +38,13 @@ Read `repo-map.json` before any non-trivial task. It is the primary index for st
 
 Update stale guidance in the same change that introduces the structural change.
 
+Keep `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` on the same plugin name and version. When plugin content or metadata changes, bump both manifest versions together and run:
+
+```bash
+python3 scripts/validate_plugin_manifests.py
+python3 scripts/check_plugin_version_bump.py --base-ref origin/main
+```
+
 ## Testing
 
 ### When to run evals
@@ -50,6 +57,20 @@ Run promptfoo evals when:
 4. A regression is fixed in a skill that already has coverage
 
 Pure packaging or metadata changes do not require running all evals.
+
+### Manifest validation
+
+Run these checks after changing plugin metadata:
+
+```bash
+python3 scripts/validate_plugin_manifests.py
+python3 -m unittest discover -s tests
+python3 scripts/check_plugin_version_bump.py --base-ref origin/main
+claude plugin validate .
+codex plugin marketplace --help
+```
+
+Codex CLI marketplace registration is performed against a marketplace repository or marketplace checkout that lists this plugin source. Do not register this plugin source repo directly as the marketplace root.
 
 ### Eval discipline
 
