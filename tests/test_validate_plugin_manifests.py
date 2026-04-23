@@ -8,6 +8,10 @@ from pathlib import Path
 from scripts.validate_plugin_manifests import validate
 
 
+REQUIRED_FIELDS = ("name", "description", "version", "author", "repository", "license", "skills")
+PARITY_FIELDS = ("name", "description", "version", "repository", "license")
+
+
 def write_manifest(root: Path, relative_path: str, **overrides: object) -> None:
     manifest = {
         "name": "fabric-semantic-model",
@@ -65,6 +69,22 @@ class ManifestValidationTests(unittest.TestCase):
         self.assertIn(".codex-plugin/plugin.json: missing required field 'version'", errors)
         self.assertIn(".codex-plugin/plugin.json: version must be a semver string like 1.2.3", errors)
 
+    def test_required_fields_are_required_in_both_manifests(self) -> None:
+        for manifest_path in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
+            for field in REQUIRED_FIELDS:
+                with self.subTest(manifest_path=manifest_path, field=field):
+                    with tempfile.TemporaryDirectory() as tmp_dir:
+                        root = Path(tmp_dir)
+                        write_valid_pair(root)
+                        path = root / manifest_path
+                        manifest = json.loads(path.read_text(encoding="utf-8"))
+                        del manifest[field]
+                        path.write_text(json.dumps(manifest), encoding="utf-8")
+
+                        errors = validate(root)
+
+                    self.assertIn(f"{manifest_path}: missing required field '{field}'", errors)
+
     def test_invalid_skills_path_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)
@@ -74,6 +94,28 @@ class ManifestValidationTests(unittest.TestCase):
             errors = validate(root)
 
         self.assertIn(".codex-plugin/plugin.json: skills must point to './skills'", errors)
+
+    def test_repeated_trailing_slash_skills_path_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            write_valid_pair(root)
+            write_manifest(root, ".codex-plugin/plugin.json", skills="./skills//")
+
+            errors = validate(root)
+
+        self.assertIn(".codex-plugin/plugin.json: skills must point to './skills'", errors)
+
+    def test_manifest_parity_fields_must_match(self) -> None:
+        for field in PARITY_FIELDS:
+            with self.subTest(field=field):
+                with tempfile.TemporaryDirectory() as tmp_dir:
+                    root = Path(tmp_dir)
+                    write_valid_pair(root)
+                    write_manifest(root, ".codex-plugin/plugin.json", **{field: f"different-{field}"})
+
+                    errors = validate(root)
+
+                self.assertIn(f"manifest mismatch: '{field}' differs between Claude and Codex", errors)
 
     def test_semver_parsing_failure_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:

@@ -68,8 +68,7 @@ def validate_version_bump(base_ref: str, root: Path) -> list[str]:
 
     base_claude = git_show_json(base_ref, CLAUDE_MANIFEST)
     if not base_claude:
-        print(f"No base {CLAUDE_MANIFEST} found at {base_ref}; skipping version comparison.")
-        return []
+        return [f"{base_ref}:{CLAUDE_MANIFEST}: manifest is missing or unreadable"]
 
     base_version = base_claude.get("version")
     if not isinstance(base_version, str):

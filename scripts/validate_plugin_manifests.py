@@ -34,10 +34,8 @@ def load_json(path: Path) -> dict[str, Any]:
     return value
 
 
-def normalized_skills_path(value: Any) -> str | None:
-    if not isinstance(value, str):
-        return None
-    return value.rstrip("/")
+def valid_skills_path(value: Any) -> bool:
+    return value in ("./skills", "./skills/")
 
 
 def validate(root: Path) -> list[str]:
@@ -67,7 +65,7 @@ def validate(root: Path) -> list[str]:
         if not isinstance(version, str) or not SEMVER_RE.fullmatch(version):
             errors.append(f"{relative_path}: version must be a semver string like 1.2.3")
 
-        if normalized_skills_path(manifest.get("skills")) != "./skills":
+        if not valid_skills_path(manifest.get("skills")):
             errors.append(f"{relative_path}: skills must point to './skills'")
 
     claude = manifests[Path(".claude-plugin/plugin.json")]
