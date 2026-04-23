@@ -49,6 +49,13 @@ git config core.hooksPath .githooks
 chmod +x .githooks/pre-commit
 ```
 
+Validate the Claude plugin metadata:
+
+```bash
+claude plugin validate .
+python3 scripts/validate_plugin_manifests.py
+```
+
 ## Use In Codex
 
 Install through a Codex plugin marketplace pointing to this repo, or symlink locally:
@@ -58,6 +65,15 @@ mkdir -p ~/.codex/skills
 
 ln -s /absolute/path/to/fabric-semantic-model/skills/designing-semantic-model \
   ~/.codex/skills/designing-semantic-model
+```
+
+Codex CLI marketplace registration is performed against a marketplace repo or marketplace checkout that lists this plugin source repo. Do not register this plugin source repo directly as the marketplace root.
+
+Validate the Codex manifest alongside the Claude manifest:
+
+```bash
+python3 scripts/validate_plugin_manifests.py
+codex plugin marketplace --help
 ```
 
 ## Eval Harness
@@ -82,4 +98,12 @@ npm run eval:designing-semantic-model
 - Keep all skill directories under `skills/`.
 - Keep skill assets, references, and scripts inside the owning skill directory.
 - Avoid cross-repo relative paths — a plugin install is expected to be self-contained.
-- Bump the version in `.claude-plugin/plugin.json` with every PR (enforced by CI).
+- Keep `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` on the same plugin name and version.
+- Bump both manifest versions together with every plugin content or metadata PR (enforced by CI).
+- Validate plugin metadata before opening a PR:
+
+```bash
+python3 scripts/validate_plugin_manifests.py
+python3 scripts/check_plugin_version_bump.py --base-ref origin/main
+python3 -m unittest discover -s tests
+```
